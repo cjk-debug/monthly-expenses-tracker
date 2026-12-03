@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-base: #0B0B0F;
+    --bg-mid: #0E0E14;
+    --bg-deep: #09090D;
+    --bg-surface: rgba(22, 22, 30, 0.78);
+    --bg-surface-2: rgba(14, 14, 20, 0.70);
+    --bg-subtle: rgba(18, 18, 25, 0.64);
+    --bg-sidebar: rgba(13, 13, 18, 0.92);
+    --bg-input: rgba(0, 0, 0, 0.42);
+    --bg-hover: rgba(255, 255, 255, 0.035);
+    --bg-track: rgba(255, 255, 255, 0.06);
+    --bg-tooltip: rgba(17, 17, 24, 0.96);
+    --glass-bg-1: rgba(22, 22, 30, 0.78);
+    --glass-bg-2: rgba(14, 14, 20, 0.70);
+    --glass-subtle: rgba(18, 18, 25, 0.64);
+    --text-primary: #F4F1EA;
+    --text-secondary: #B8B2A6;
+    --text-muted: #8C877E;
+    --border-subtle: rgba(255, 255, 255, 0.07);
+    --border-strong: rgba(255, 255, 255, 0.12);
+    --shadow-card: 0 18px 40px -24px rgba(0, 0, 0, 0.85);
+    --chart-neutral: #787266;
+    --status-danger: #F87171;
+    --status-warning: #FBBF24;
+    --bg-overlay: rgba(0, 0, 0, 0.75);
+    --bg: #0B0B0F;
+    --surface: rgba(22, 22, 30, 0.78);
+    --surface-2: rgba(14, 14, 20, 0.70);
+    --text: #F4F1EA;
+    --border: rgba(255, 255, 255, 0.07);
+    --accent: #D4AF37;
+    --accent-light: #F5E6A8;
+    --accent-soft: rgba(212, 175, 55, 0.14);
+    --accent-gradient: linear-gradient(135deg, #D4AF37, #F5E6A8);
+    --accent-rgb: 212, 175, 55;
+    --accent-on: #0B0B0F;
+    --accent-text: #F5E6A8;
+    --accent-strong: #D4AF37;
+    --accent-grad-start: #D4AF37;
+    --accent-grad-mid: #F5E6A8;
+    --accent-grad-end: #D4AF37;
+    --blur: 16px;
+    --glass-blur: 16px;
+    --font-heading: var(--font-serif);
+    --font-body: var(--font-sans);
+    --display-font: var(--font-serif);
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 15% -10%, rgba(var(--accent-rgb), 0.10), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 85% 10%, rgba(var(--accent-rgb), 0.05), transparent 55%),
+      linear-gradient(180deg, var(--bg-base) 0%, var(--bg-mid) 55%, var(--bg-deep) 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    transition: background-color 0.25s ease, color 0.2s ease;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.font-display {
+  font-family: var(--display-font);
+}
+
+/* Ensure serif utility class dynamically reflects font-style preference */
+.font-serif {
+  font-family: var(--display-font);
+}
+
+[data-font-style="sans"] .font-serif,
+[data-font-style="sans"] .font-display {
+  font-family: var(--font-sans);
+  letter-spacing: -0.02em;
+}
+
+.luxury-glass {
+  background: linear-gradient(145deg, var(--glass-bg-1), var(--glass-bg-2));
+  backdrop-filter: blur(var(--blur, var(--glass-blur)));
+  -webkit-backdrop-filter: blur(var(--blur, var(--glass-blur)));
+  border: 1px solid rgba(var(--accent-rgb), 0.22);
+  box-shadow:
+    var(--shadow-card),
+    0 0 28px -14px rgba(var(--accent-rgb), 0.14),
+    inset 0 1px 0 var(--border-subtle);
+}
+
+.luxury-glass-subtle {
+  background: var(--glass-subtle);
+  backdrop-filter: blur(calc(var(--blur, var(--glass-blur)) * 0.8));
+  -webkit-backdrop-filter: blur(calc(var(--blur, var(--glass-blur)) * 0.8));
+  border: 1px solid rgba(var(--accent-rgb), 0.18);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(
+    135deg,
+    var(--accent-grad-start) 0%,
+    var(--accent-grad-mid) 55%,
+    var(--accent-grad-end) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-gradient-bg {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+  color: var(--accent-on);
+}
+
+.text-accent {
+  color: var(--accent-text);
+}
+
+.text-accent-strong {
+  color: var(--accent-strong);
+}
+
+/* Compact Mode spacing tweaks (~25% tighter padding/gaps) */
+[data-compact="true"] .compact-card {
+  padding: 1.125rem !important;
+}
+
+[data-compact="true"] .compact-row {
+  padding-top: 0.6rem !important;
+  padding-bottom: 0.6rem !important;
+}
+
+[data-compact="true"] .compact-stack {
+  gap: 1.125rem !important;
+}
+
+[data-compact="true"] .compact-stack > * + * {
+  margin-top: 1.125rem !important;
+}
+
+/* Disable animations when toggled off in Appearance */
+[data-animations="false"] *,
+[data-animations="false"] *::before,
+[data-animations="false"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--accent-rgb), 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--accent-rgb), 0.48);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
